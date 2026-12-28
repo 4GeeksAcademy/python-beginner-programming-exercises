@@ -10,7 +10,7 @@ En el último ejercicio, tenías una función que recibía dos parámetros (dos 
 
 ```py
 def add_numbers(a, b):
-    print(a + b)
+    return a + b
 ```
 
 Pero Python viene con un conjunto de funciones "pre-definidas" que puedes usar, por ejemplo:
@@ -20,7 +20,7 @@ import random
 # Genera un número aleatorio dentro de un rango positivo dado
 
 r1 = random.randint(0, 10)
-print("Random number between 0 and 10 is % s" % (r1))
+print("Random number between 0 and 10 is", r1)
 ```
 
 Puedes usar la función `randint()` para obtener un número entero aleatorio. Esta es una función incorporada del **módulo random** en Python3.

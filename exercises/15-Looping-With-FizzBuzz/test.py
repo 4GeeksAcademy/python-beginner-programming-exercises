@@ -20,7 +20,7 @@ def test_function_existence():
 def test_for_loop():
     with open(path, 'r') as content_file:
         content = content_file.read()
-        regex = re.compile(r"for\s*")
+        regex = re.compile(r"\bfor\b")
         assert bool(regex.search(content)) == True
     
 @pytest.mark.it('Your function needs to print the correct output')

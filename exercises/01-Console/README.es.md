@@ -4,7 +4,7 @@ tutorial: "https://www.youtube.com/watch?v=z6OnN4s__TU"
 
 # `01` Console
 
-En Python, usamos **print** para que el computador escriba cualquier cosa que queramos (el contenido de una variable, una string dado, etc.) en algo llamado "la consola".
+En Python, usamos **print** para que el computador escriba cualquier cosa que queramos (el contenido de una variable, un string dado, etc.) en algo llamado "la consola".
 
 Cada lenguaje de programación tiene una consola, ya que al principio era la única forma de interactuar con los usuarios (antes de que llegaran Windows, Linux o macOS).
 

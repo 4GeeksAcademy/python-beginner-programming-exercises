@@ -20,7 +20,7 @@ def test_variable_exists():
 def test_for_loop():
     with open(path, 'r') as content_file:
         content = content_file.read()
-        regex = re.compile(r"for")
+        regex = re.compile(r"\bfor\b")
         assert bool(regex.search(content)) == True
 
 @pytest.mark.it("In the function standards_maker include a for loop which prints the string in the instructions 300 times")
@@ -44,6 +44,6 @@ def test_for_print():
 def test_callTheFunction():
     with open(path, 'r') as content_file:
         content = content_file.read()
-        pattern = r"standards_maker\(\)"
+        pattern = r"(?<!def )\bstandards_maker\s*\(\s*\)"
         regex = re.compile(pattern)
         assert bool(regex.search(content)) == True

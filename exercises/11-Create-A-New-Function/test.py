@@ -1,48 +1,50 @@
-import pytest
-import app
-import io
 import os
 import re
-import sys
-import mock
-path = os.path.dirname(os.path.abspath(__file__))+'/app.py'
+import runpy
+
+import pytest
+
+APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app.py")
 
 
-@pytest.mark.it('The function generate_random should exist')
+def source():
+    """Return the code of app.py without comments."""
+    with open(APP, encoding="utf-8") as file:
+        return re.sub(r"#.*", "", file.read())
+
+
+def run():
+    """Execute app.py from scratch and return its variables."""
+    return runpy.run_path(APP)
+
+
+@pytest.mark.it("The function generate_random should exist")
 def test_function_exists():
-    try:
-        from app import generate_random
-    except ImportError:
-        raise ImportError(
-            "The function 'generate_random' should exist on app.py")
+    import app
+    assert callable(getattr(app, "generate_random", None))
 
 
-@pytest.mark.it("The function 'generate_random' should return a random number between 0 and 9")
-def test_for_return():
-    from app import generate_random
-    result = generate_random()
-    assert result is not None
-    for x in range(0, 20):
-        result = generate_random()
-        assert result <= 9 and result >= 0
+@pytest.mark.it("generate_random should return an integer between 0 and 9")
+def test_returns_integer_in_range():
+    import app
+    for _ in range(200):
+        result = app.generate_random()
+        assert isinstance(result, int)
+        assert 0 <= result <= 9
 
 
-@pytest.mark.it('Use the function randinit() or randrange()')
-def test_for_type_random():
-    with open(path, 'r') as content_file:
-        content = content_file.read()
-        regex = re.compile(r"random.randint\s*\(")
-        regex2 = re.compile(r"random.randrange\s*\(")
-        assert bool(regex.search(content)) == True or bool(
-            regex2.search(content)) == True
+@pytest.mark.it("generate_random should not always return the same number")
+def test_is_random():
+    import app
+    assert len({app.generate_random() for _ in range(200)}) > 1
 
 
-@pytest.mark.it('You should print() the output of the function')
-def test_function_called_for():
-    captured_output = io.StringIO()
-    sys.stdout = captured_output
-    app.generate_random()
-    sys.stdout = sys.__stdout__
-    output = captured_output.getvalue()
-    regex = re.compile(r"\d{0,9}")
-    assert bool(regex.search(output)) == True
+@pytest.mark.it("Use the function randint() or randrange()")
+def test_use_random_function():
+    assert re.search(r"\b(?:randint|randrange)\s*\(", source())
+
+
+@pytest.mark.it("Print the number that the function returns")
+def test_output(capsys):
+    run()
+    assert re.search(r"\b[0-9]\b", capsys.readouterr().out)

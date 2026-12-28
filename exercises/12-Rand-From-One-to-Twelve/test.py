@@ -1,37 +1,41 @@
-import io
-import sys
-sys.stdout = buffer = io.StringIO()
-
-# from app import my_function
-import pytest
 import os
-import app
 import re
-path = os.path.dirname(os.path.abspath(__file__))+'/app.py'
+import runpy
 
-@pytest.mark.it('The function get_randomInt should exist')
-def test_function_existence(app):
-    try:
-        app.get_randomInt
-    except AttributeError:
-        raise AttributeError("The function get_randomInt should exist")
+import pytest
 
-@pytest.mark.it("Check that you are setting the correct values for the randrange function")
-def test_conditional():
-    with open(path, 'r') as content_file:
-        content = content_file.read()
-        pattern = r"random\s*\.\s*randrange\s*\(\s*1\s*,\s*13\s*\)"
-        regex = re.compile(pattern)
-        assert bool(regex.search(content)) == True
+APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app.py")
 
-@pytest.mark.it('The console must return numbers between 1 and 12 included')
-def test_print_output(capsys, app):
-    result = app.get_randomInt()
-    assert result >= 1 or result <= 12
 
-@pytest.mark.it('You must call the function inside the print() function')
-def test_function_called_for():
-    with open(path, 'r') as content_file:
-        content = content_file.read()
-        regex = re.compile(r"print\s*\(\s*get_randomInt\s*\(\s*\)\s*\)")
-        assert bool(regex.search(content)) == True
+def source():
+    """Return the code of app.py without comments."""
+    with open(APP, encoding="utf-8") as file:
+        return re.sub(r"#.*", "", file.read())
+
+
+def run():
+    """Execute app.py from scratch and return its variables."""
+    return runpy.run_path(APP)
+
+
+@pytest.mark.it("The function get_randomInt should exist")
+def test_function_exists():
+    import app
+    assert callable(getattr(app, "get_randomInt", None))
+
+
+@pytest.mark.it("Use the function randrange()")
+def test_use_randrange():
+    assert re.search(r"\brandrange\s*\(", source())
+
+
+@pytest.mark.it("get_randomInt should return every integer from 1 to 12, both included")
+def test_returns_the_whole_range():
+    import app
+    assert {app.get_randomInt() for _ in range(3000)} == set(range(1, 13))
+
+
+@pytest.mark.it("Print the result of calling get_randomInt")
+def test_output(capsys):
+    run()
+    assert re.search(r"\b(?:[1-9]|1[0-2])\b", capsys.readouterr().out)

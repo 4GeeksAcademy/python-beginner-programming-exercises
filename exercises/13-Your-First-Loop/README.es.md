@@ -16,5 +16,7 @@ tutorial: "https://www.youtube.com/watch?v=0-vljraNvwE"
 
 ¡Luego, regresa! 😊
 
-## 💡 Pista:
+## 💡 Pistas:
++ `range(10)` genera los números del 0 al 9: nunca se llega al número entre paréntesis.
+
 + Puedes encontrar información adicional aquí: https://tutorial.recursospython.com/bucles/

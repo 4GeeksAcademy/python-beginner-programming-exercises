@@ -26,5 +26,5 @@ def test_for_function_output(capsys):
 def test_for_loop():
     with open(path, 'r') as content_file:
         content = content_file.read()
-        regex = re.compile(r"for\s*")
+        regex = re.compile(r"\bfor\b")
         assert bool(regex.search(content)) == True

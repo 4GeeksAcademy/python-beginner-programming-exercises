@@ -8,7 +8,7 @@ Esta es una típica prueba de principiante que es exigida para las entrevistas e
 
 ## 📝 Instrucciones:
 
-1. Escribe el código necesario para imprimir en la consola todos los números del 1 al 100.
+1. Usa un bucle `for` para imprimir en la consola todos los números del 1 al 100.
 
 2. Para múltiplos de 3, en lugar de imprimir el número, imprime "Fizz".
 

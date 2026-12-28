@@ -8,7 +8,7 @@ This is a typical beginner test that is required to complete interviews at Googl
 
 ## 📝 Instructions:
 
-1. Write the code needed to print in the console all the numbers from 1 to 100.
+1. Use a `for` loop to print in the console all the numbers from 1 to 100.
   
 2. For multiples of 3, instead of the number, print "Fizz".
  
@@ -49,7 +49,7 @@ There's a series of exercises dedicated to Lists and Loops, we encourage you to 
 
 Then, come back! 😊
 
-## 💡 Hint:
+## 💡 Hints:
 
 + You have to use multiple `if` statements.
 

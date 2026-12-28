@@ -77,7 +77,7 @@ Cada ejercicio es una pequeña aplicación de Python que contiene los siguientes
 2. **README.es.md:** Contiene las instrucciones del ejercicio.
 3. **test.py:** Contiene el script del test para el ejercicio (no es necesario que abras este archivo).
 
-> Nota: Estos ejercicios tienen calificación automática. Los tests son muy rígidos y estrictos, mi recomendación es que no prestes demasiada atención a los tests y los uses solo como una sugerencia o podrías frustrarte.
+> Nota: Estos ejercicios tienen calificación automática. Los tests son bastante estrictos: úsalos como guía, no como evaluación definitiva.
 
 ## Colaboradores
  

@@ -8,6 +8,6 @@ def sing():
             song += "whisper words of wisdom, let it be"
         else:
             song += "let it be,\n"
-    return song
+    print(song)
 
 sing()

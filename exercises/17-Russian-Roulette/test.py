@@ -1,37 +1,42 @@
-import io
-import sys
-sys.stdout = buffer = io.StringIO()
-
-# from app import my_function
-import pytest
-import app
-import re
 import os
+import runpy
 
-@pytest.mark.it('The function spin_chamber must exist')
-def test_function_spin_chamber(capsys, app):
-    assert app.spin_chamber
+import mock
+import pytest
 
-@pytest.mark.it('The function fire_gun must exist')
-def test_function_fire_gun(capsys, app):
-    assert app.fire_gun
+APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app.py")
 
-@pytest.mark.it('The function fire_gun should return the expected output in both cases')
-def test_function_output(capsys, app):
-    if(app.spin_chamber() == app.bullet_position):
+
+def run():
+    """Execute app.py from scratch and return its variables."""
+    return runpy.run_path(APP)
+
+
+@pytest.mark.it("The functions spin_chamber and fire_gun should exist")
+def test_functions_exist():
+    import app
+    assert callable(getattr(app, "spin_chamber", None))
+    assert callable(getattr(app, "fire_gun", None))
+
+
+@pytest.mark.it("If the chamber and the bullet are in the same position, return: You are dead!")
+def test_same_position():
+    import app
+    with mock.patch.object(app, "spin_chamber", return_value=app.bullet_position):
         assert app.fire_gun() == "You are dead!"
-    else:
-        assert app.fire_gun() == "Keep playing!"
-
-@pytest.mark.it('Your code needs to print the correct output on the console')
-def test_for_file_output(capsys):
-    f = open(os.path.dirname(os.path.abspath(__file__))+'/app.py')
-    content = f.readlines()
-    content = [x.strip() for x in content]
-    my_codeCall = [s for s in content[3:] if "print(fire_gun())" in s]
-    my_codeCallVar = content.index(my_codeCall[0])
-    regex = r"print\(fire_gun\(\)\)"
-    assert re.match(regex, content[my_codeCallVar])
 
 
+@pytest.mark.it("If the positions are different, return: Keep playing!")
+def test_different_position():
+    import app
+    for position in range(1, 7):
+        if position != app.bullet_position:
+            with mock.patch.object(app, "spin_chamber", return_value=position):
+                assert app.fire_gun() == "Keep playing!"
 
+
+@pytest.mark.it("Print the result of calling fire_gun")
+def test_output(capsys):
+    run()
+    output = capsys.readouterr().out
+    assert "You are dead!" in output or "Keep playing!" in output

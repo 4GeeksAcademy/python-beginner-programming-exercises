@@ -1,67 +1,57 @@
-# from app import my_function
-import pytest,os,re,io,sys, mock, json
-path = os.path.dirname(os.path.abspath(__file__))+'/app.py'
+import os
+import re
+import runpy
 
-@pytest.mark.it('Use the if statement')
-def test_for_print(capsys):
-    with open(path, 'r') as content_file:
-        content = content_file.read()
-        regex = re.compile(r"if\s*")
-        assert bool(regex.search(content)) == True
+import mock
+import pytest
 
-@pytest.mark.it('Use the elif statement')
-def test_for_print(capsys):
-    with open(path, 'r') as content_file:
-        content = content_file.read()
-        regex = re.compile(r"if\s*")
-        regex2 = re.compile(r"elif\s*")
-        assert ((bool(regex.search(content)) == True) and (bool(regex2.search(content))==True))
+APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app.py")
 
-@pytest.mark.it('Use the function print()')
-def test_for_print(capsys):
-    with open(path, 'r') as content_file:
-        content = content_file.read()
-        regex = re.compile(r"print\s*\(")
-        assert bool(regex.search(content)) == True
 
-@pytest.mark.it("When input for more than 100 it should print: Give me your money!")
-def test_for_output_when_101(stdin, capsys, app):
-    with mock.patch('builtins.input', lambda x: 101):
-        app()
-        captured = capsys.readouterr()
-        assert "Give me your money!\n" in captured.out 
+def source():
+    """Return the code of app.py without comments."""
+    with open(APP, encoding="utf-8") as file:
+        return re.sub(r"#.*", "", file.read())
 
-@pytest.mark.it("When input exactly 100 should print: Buy me some coffee, you cheap!")
-def test_for_output_when_100(capsys, app):
-    with mock.patch('builtins.input', lambda x: 100):
-        app()
-        captured = capsys.readouterr()
-        assert "Buy me some coffee, you cheap!\n" in captured.out
 
-@pytest.mark.it("When input is 99 should print: Buy me some coffee, you cheap!")
-def test_for_output_when_99(capsys, app):
-    with mock.patch('builtins.input', lambda x: 99):
-        app()
-        captured = capsys.readouterr()
-        assert "Buy me some coffee, you cheap!\n" in captured.out
+def run():
+    """Execute app.py from scratch and return its variables."""
+    return runpy.run_path(APP)
 
-@pytest.mark.it("When input is 51 should print: Buy me some coffee, you cheap!")
-def test_for_output_when_51(capsys, app):
-    with mock.patch('builtins.input', lambda x: 51):
-        app()
-        captured = capsys.readouterr()
-        assert "Buy me some coffee, you cheap!\n" in captured.out
 
-@pytest.mark.it("When input exactly 50 should print: You are a poor guy, go away!")
-def test_for_output_when_50(capsys, app):
-    with mock.patch('builtins.input', lambda x: 50):
-        app()
-        captured = capsys.readouterr()
-        assert "You are a poor guy, go away!\n" in captured.out
+ANSWERS = [
+    "Give me your money!",
+    "Buy me some coffee, you cheap!",
+    "You are a poor guy, go away!",
+]
 
-@pytest.mark.it("When input less than 50 should print: You are a poor guy, go away!")
-def test_for_output_when_49(capsys, app):
-    with mock.patch('builtins.input', lambda x: 49):
-        app()
-        captured = capsys.readouterr()
-        assert "You are a poor guy, go away!\n" in captured.out
+
+def printed_answers(capsys, amount):
+    """Run app.py with the given input and return the answers it prints."""
+    with mock.patch("builtins.input", lambda *args: str(amount)):
+        run()
+    output = capsys.readouterr().out
+    return [answer for answer in ANSWERS if answer in output]
+
+
+@pytest.mark.it("Use a conditional statement")
+def test_use_conditional():
+    assert re.search(r"\bif\b", source())
+
+
+@pytest.mark.it("With more than 100, print only: Give me your money!")
+@pytest.mark.parametrize("amount", [101, 500])
+def test_more_than_100(capsys, amount):
+    assert printed_answers(capsys, amount) == ["Give me your money!"]
+
+
+@pytest.mark.it("With more than 50 and up to 100, print only: Buy me some coffee, you cheap!")
+@pytest.mark.parametrize("amount", [100, 99, 51])
+def test_more_than_50(capsys, amount):
+    assert printed_answers(capsys, amount) == ["Buy me some coffee, you cheap!"]
+
+
+@pytest.mark.it("With 50 or less, print only: You are a poor guy, go away!")
+@pytest.mark.parametrize("amount", [50, 49, 0])
+def test_50_or_less(capsys, amount):
+    assert printed_answers(capsys, amount) == ["You are a poor guy, go away!"]

@@ -1,50 +1,39 @@
-import io
-import sys
-sys.stdout = buffer = io.StringIO()
-
-# from app import my_function
-import pytest
 import os
 import re
-import app
+import runpy
+
+import pytest
+
+APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app.py")
 
 
-@pytest.mark.it("You should be printing the get_randomInt function")
-def test_only_change_line_5():
-    path = os.path.dirname(os.path.abspath(__file__))+'/app.py'
-    with open(path, 'r') as content_file:
-        content = content_file.read()
-        line = r"print\s*\(\s*get_randomInt\s*\(\s*\)\s*\)"
-        regex = re.compile(line)
-        assert bool(regex.search(content)) == True
+def run():
+    """Execute app.py from scratch and return its variables."""
+    return runpy.run_path(APP)
 
-@pytest.mark.it("get_randomInt function should exist")
+
+@pytest.mark.it("The function get_randomInt should exist")
 def test_function_exists():
-    try:
-        assert app.get_randomInt()
-    except AttributeError:
-        raise AttributeError('The function "get_randomInt" should exist')
+    import app
+    assert callable(getattr(app, "get_randomInt", None))
 
-@pytest.mark.it("get_randomInt function should return a random integer between 1 and 10")
-def test_function_returns_random_integer():
-    try:
-        for i in range(10):
-            # only asserting if value is outside the range, else it will pass
-            result = app.get_randomInt()
-            assert result >= 1 and result <= 10
-    except AttributeError:
-        raise AttributeError('The function "get_randomInt" is returning values outside the specified range')
 
-@pytest.mark.it("get_randomInt function should NOT be returning a static integer value")
-# in case user returns single value between [1 and 10]
-def test_function_return_no_static():
-    try:
-        tries = 0
-        output = app.get_randomInt()
-        for i in range(10):
-            if output == app.get_randomInt():
-                tries+=1
-                # only asserting if value is outside the range, else it will pass
-        assert tries < 10
-    except AttributeError:
-        raise AttributeError('The function "get_randomInt" is returning a static value, not a random one')
+@pytest.mark.it("get_randomInt should return an integer between 1 and 10")
+def test_returns_integer_in_range():
+    import app
+    for _ in range(200):
+        result = app.get_randomInt()
+        assert isinstance(result, int), "The number should not have decimals"
+        assert 1 <= result <= 10
+
+
+@pytest.mark.it("get_randomInt should not always return the same number")
+def test_is_random():
+    import app
+    assert len({app.get_randomInt() for _ in range(200)}) > 1
+
+
+@pytest.mark.it("Print the result of calling get_randomInt")
+def test_output(capsys):
+    run()
+    assert re.search(r"\b(?:[1-9]|10)\b", capsys.readouterr().out)

@@ -4,7 +4,7 @@ tutorial: "https://www.youtube.com/watch?v=8zH3JT3AuAw"
 
 # `16` Random Colors (Loop)
 
-We have created a function that returns a color based on a number between 0 and 3 (for any different number, it will return the color `black`).
+We have created a function that returns a color based on a number between 0 and 3 (for the number 4 it returns `black`, and for any other number `Invalid Color Number`).
 
 Let's say that we are teachers in a 10 student classroom, and we want to randomly assign ONE color, between `red`, `yellow`, `blue` and `green`, to EACH student.
 

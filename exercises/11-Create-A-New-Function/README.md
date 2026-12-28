@@ -8,7 +8,7 @@ As you know, functions are useful blocks of code that you can re-use as many tim
 
 ```py
 def add_numbers(a, b):
-    print(a + b)
+    return a + b
 ```
 
 But Python comes with a bunch of "pre-defined" functions that you can use, for example:
@@ -18,7 +18,7 @@ import random
 # Generates a random number between a given positive range
 
 r1 = random.randint(0, 10)
-print("Random number between 0 and 10 is % s" % (r1))
+print("Random number between 0 and 10 is", r1)
 ```
 
 You can use the `randint()` function to get a random whole number. `randint()` is an inbuilt function of the **random module** in Python3. 

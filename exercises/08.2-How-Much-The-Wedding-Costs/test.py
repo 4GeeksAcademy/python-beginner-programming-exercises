@@ -1,52 +1,55 @@
-# from app import my_function
-import pytest,os,re,io,sys, mock, json
-path = os.path.dirname(os.path.abspath(__file__))+'/app.py'
+import os
+import re
+import runpy
 
-@pytest.mark.it('Use the if statement')
-def test_for_print(capsys):
-    with open(path, 'r') as content_file:
-        content = content_file.read()
-        regex = re.compile(r"if\s*")
-        assert bool(regex.search(content)) == True
+import mock
+import pytest
 
-@pytest.mark.it('Use the elif statement')
-def test_for_print(capsys):
-    with open(path, 'r') as content_file:
-        content = content_file.read()
-        regex2 = re.compile(r"elif\s*")
-        assert bool(regex2.search(content)) == True
+APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app.py")
 
 
-@pytest.mark.it("Between 101 and 200 guests sould be priced 15,000")
-def test__between_100_and_200(capsys, app):
-    with mock.patch('builtins.input', lambda x: 200):
-        app()
-        captured = capsys.readouterr()
-        price = 15000
-        assert "Your wedding will cost "+str(price)+" dollars\n" in captured.out
+def source():
+    """Return the code of app.py without comments."""
+    with open(APP, encoding="utf-8") as file:
+        return re.sub(r"#.*", "", file.read())
 
 
-@pytest.mark.it("Between 51 and 100 guests sould be priced 10,000")
-def test_between_101_and_51(capsys, app):
-    with mock.patch('builtins.input', lambda x: 100):
-        app()
-        captured = capsys.readouterr()
-        price = 10000
-        assert "Your wedding will cost "+str(price)+" dollars\n" in captured.out
+def run():
+    """Execute app.py from scratch and return its variables."""
+    return runpy.run_path(APP)
 
 
-@pytest.mark.it("Less than 50 guests, it should cost 4,000")
-def test_less_than_50(capsys, app):
-    with mock.patch('builtins.input', lambda x: 50):
-        app()
-        captured = capsys.readouterr()
-        price = 4000
-        "Your wedding will cost "+str(price)+" dollars\n" in captured.out
+def printed_output(capsys, guests):
+    """Run app.py with the given number of guests and return what it prints."""
+    with mock.patch("builtins.input", lambda *args: str(guests)):
+        run()
+    return capsys.readouterr().out
 
-@pytest.mark.it("More than 200 guests, it should cost 20,000")
-def test_t(capsys, app):
-    with mock.patch('builtins.input', lambda x: 201):
-        app()
-        captured = capsys.readouterr()
-        price = 20000
-        "Your wedding will cost "+str(price)+" dollars\n" in captured.out
+
+@pytest.mark.it("Use a conditional statement to cover the other ranges")
+def test_use_conditional():
+    assert len(re.findall(r"\b(?:if|elif|else)\b", source())) >= 2
+
+
+@pytest.mark.it("Up to 50 guests, the price should be 4000")
+@pytest.mark.parametrize("guests", [20, 50])
+def test_up_to_50(capsys, guests):
+    assert "Your wedding will cost 4000 dollars\n" in printed_output(capsys, guests)
+
+
+@pytest.mark.it("Between 51 and 100 guests, the price should be 10000")
+@pytest.mark.parametrize("guests", [51, 100])
+def test_up_to_100(capsys, guests):
+    assert "Your wedding will cost 10000 dollars\n" in printed_output(capsys, guests)
+
+
+@pytest.mark.it("Between 101 and 200 guests, the price should be 15000")
+@pytest.mark.parametrize("guests", [101, 200])
+def test_up_to_200(capsys, guests):
+    assert "Your wedding will cost 15000 dollars\n" in printed_output(capsys, guests)
+
+
+@pytest.mark.it("With more than 200 guests, the price should be 20000")
+@pytest.mark.parametrize("guests", [201, 1000])
+def test_more_than_200(capsys, guests):
+    assert "Your wedding will cost 20000 dollars\n" in printed_output(capsys, guests)

@@ -16,5 +16,7 @@ tutorial: "https://www.youtube.com/watch?v=30sizcnVdGg"
 
 Then, come back! 😊
 
-## 💡 Hint:
+## 💡 Hints:
++ `range(10)` generates the numbers from 0 to 9: the number in parentheses is never reached.
+
 + You can find additional information on loops here: https://www.w3schools.com/python/python_for_loops.asp

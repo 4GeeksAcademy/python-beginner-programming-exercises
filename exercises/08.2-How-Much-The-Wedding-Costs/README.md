@@ -21,7 +21,7 @@ Here is a table of prices for a wedding catering company:
 2. Extend the given code on the left to cover all possible ranges of guests. 
 3. Make sure that your code correctly calculates and prints the price in the console based on the user's input.
 
-For example, if the user says that `20` people are attending to the wedding, it must cost `$4,000` dollars.
+For example, if the user says that `20` people are attending the wedding, it must cost `$4,000` dollars.
 
 ## 💡 Hint:
 

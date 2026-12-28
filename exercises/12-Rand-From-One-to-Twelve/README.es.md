@@ -14,4 +14,4 @@ tutorial: "https://www.youtube.com/watch?v=tqZIlc1gVi8"
 
 + Debería imprimir números entre 1 y 12, no entre 0 y 12.
 
-+ Este ejercicio es super simple, ¡no te compliques! 😃
++ `randrange(start, stop)` nunca devuelve el valor `stop`. Por ejemplo, `random.randrange(1, 4)` devuelve 1, 2 o 3.
