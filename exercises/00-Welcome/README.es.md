@@ -2,7 +2,7 @@
 intro: "https://www.youtube.com/watch?v=IXNSwnN-YqM"
 ---
 
-# Bienvenid@ al curso de Python para principiantes!
+# ¡Te damos la bienvenida a Python para principiantes!
 
 ¡Estamos muy entusiasmados por tenerte aquí! 🎉 😂
 

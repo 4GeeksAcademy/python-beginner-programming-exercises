@@ -28,9 +28,9 @@ Este LearnPack forma parte de una serie. Te recomendamos completarlos en orden:
 | 1 | **Python para principiantes** (📍 estás aquí) | print, variables, input y operaciones básicas |
 | 2 | [Funciones en Python](https://github.com/4GeeksAcademy/python-functions-programming-exercises/blob/master/README.es.md) | definir y llamar funciones, parámetros y return |
 | 3 | [Listas y bucles en Python](https://github.com/4GeeksAcademy/python-lists-loops-programming-exercises/blob/master/README.es.md) | listas, bucles for/while y patrones de iteración |
-| 4 | [Master Python: Funciones y números](https://github.com/4GeeksAcademy/master-python-functions-exercises/blob/main/README.es.md) | funciones, operadores aritméticos, el módulo math, condicionales y bucles simples |
-| 5 | [Master Python: Strings y colecciones](https://github.com/4GeeksAcademy/master-python-collections-exercises/blob/main/README.es.md) | strings, listas, tuplas, diccionarios, sets, comprehensions y ordenamiento |
-| 6 | [Master Python: Clases y POO](https://github.com/4GeeksAcademy/master-python-classes-exercises/blob/main/README.es.md) | clases, métodos especiales, herencia, propiedades, composición, dataclasses e iteradores |
+| 4 | [Master Python: Funciones y refactorización](https://github.com/4GeeksAcademy/master-python-functions-exercises/blob/main/README.es.md) | escribir funciones, ámbito, refactorización y módulos |
+| 5 | [Master Python: Colecciones y datos anidados](https://github.com/4GeeksAcademy/master-python-collections-exercises/blob/main/README.es.md) | listas, cuadrículas, tuplas, sets, diccionarios, comprehensions y datos anidados |
+| 6 | [Master Python: Clases y modelado de datos](https://github.com/4GeeksAcademy/master-python-classes-exercises/blob/main/README.es.md) | clases, composición, herencia, dataclasses y type hints |
 
 ➡️ **Siguiente:** [Funciones en Python](https://github.com/4GeeksAcademy/python-functions-programming-exercises)
 

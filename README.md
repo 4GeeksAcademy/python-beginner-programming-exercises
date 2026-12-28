@@ -35,9 +35,9 @@ This LearnPack is part of a series. We recommend completing them in order:
 | 1 | **Python for Beginners** (📍 you are here) | print, variables, input and basic operations |
 | 2 | [Python Functions](https://github.com/4GeeksAcademy/python-functions-programming-exercises/blob/master/README.md) | defining and calling functions, parameters and return |
 | 3 | [Python Lists and Loops](https://github.com/4GeeksAcademy/python-lists-loops-programming-exercises/blob/master/README.md) | lists, for/while loops and iteration patterns |
-| 4 | [Master Python: Functions and Numbers](https://github.com/4GeeksAcademy/master-python-functions-exercises/blob/main/README.md) | functions, arithmetic operators, the math module, conditionals and simple loops |
-| 5 | [Master Python: Strings and Collections](https://github.com/4GeeksAcademy/master-python-collections-exercises/blob/main/README.md) | strings, lists, tuples, dictionaries, sets, comprehensions and sorting |
-| 6 | [Master Python: Classes and OOP](https://github.com/4GeeksAcademy/master-python-classes-exercises/blob/main/README.md) | classes, special methods, inheritance, properties, composition, dataclasses and iterators |
+| 4 | [Master Python: Functions and Refactoring](https://github.com/4GeeksAcademy/master-python-functions-exercises/blob/main/README.md) | writing functions, scope, refactoring and modules |
+| 5 | [Master Python: Collections and Nested Data](https://github.com/4GeeksAcademy/master-python-collections-exercises/blob/main/README.md) | lists, grids, tuples, sets, dictionaries, comprehensions and nested data |
+| 6 | [Master Python: Classes and Data Modeling](https://github.com/4GeeksAcademy/master-python-classes-exercises/blob/main/README.md) | classes, composition, inheritance, dataclasses and type hints |
 
 ➡️ **Next:** [Python Functions](https://github.com/4GeeksAcademy/python-functions-programming-exercises)
 
