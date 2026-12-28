@@ -4,7 +4,7 @@ tutorial: "https://www.youtube.com/watch?v=mKNqjPh1JE0"
 
 # `19` Bottles Of Milk
 
-Have you ever heard the song about 99 bottles of milk? Is a great song, is not boring at all...
+Have you ever heard the song about 99 bottles of milk? It's a great song, not boring at all...
 
 Here you can listen to the song: https://www.youtube.com/watch?v=Xy-da43E6Lo
 
@@ -12,7 +12,7 @@ Here you can listen to the song: https://www.youtube.com/watch?v=Xy-da43E6Lo
 
 1. Please declare a function named `number_of_bottles()`.
 
-2. The function needs to **print** (use the `print` statement and not `return`) the exact same lyrics in the song.
+2. The function needs to **print** (use the `print()` function and not `return`) the exact same lyrics in the song.
 
 ## 💻 Expected result:
 

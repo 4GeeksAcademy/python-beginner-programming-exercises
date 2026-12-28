@@ -14,7 +14,7 @@ In this example, `name` is the variable, acting like a box to store the value `"
 
 ## 📝 Instructions:
 
-1. Declare a new variable named `name` with the string value `"Yellow"` and print the value to the console.
+1. Declare a new variable named `name` with the string value `"Yellow"`.
 
 2. Then, print its value on the console using `print(name)`.
 

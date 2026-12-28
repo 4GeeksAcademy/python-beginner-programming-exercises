@@ -16,6 +16,6 @@ tutorial: "https://www.youtube.com/watch?v=K0aDrl41SnQ"
 
 ## 🔎 Important:
 
-For more practice with functions, 4Geeks Academy has more than 20 exercises that increase in difficulty: [https://github.com/4GeeksAcademy/python-functions-programming-exercises](https://github.com/4GeeksAcademy/python-functions-programming-exercises). 
+For more practice with functions, 4Geeks Academy has a complete series of exercises that increase in difficulty: [https://github.com/4GeeksAcademy/python-functions-programming-exercises](https://github.com/4GeeksAcademy/python-functions-programming-exercises).
 
 Try them, and then come back! 😃

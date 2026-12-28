@@ -23,4 +23,4 @@ Aquí, las variables `one` y `two` contienen los strings individuales `'a'` y `'
 
 
 ## 💡 Pista:
-+ Si necesitas más explicación sobre como funciona la **concatenación** en Python, puedes ver este clip: https://www.youtube.com/watch?v=T1nyPuAhd1U&ab_channel=ProgramaResuelto (`ctrl + click` en el enlace para abrir el video)
++ Si necesitas más explicación sobre cómo funciona la **concatenación** en Python, puedes ver este clip: https://www.youtube.com/watch?v=T1nyPuAhd1U&ab_channel=ProgramaResuelto (`ctrl + click` en el enlace para abrir el video)

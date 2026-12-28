@@ -14,4 +14,4 @@ tutorial: "https://www.youtube.com/watch?v=EdyMlVlNUT0"
 
 + It should print between 1 and 12, not between 0 and 12.
 
-+ This exercise is super simple, don't complicate yourself! 😃
++ `randrange(start, stop)` never returns the `stop` value. For example, `random.randrange(1, 4)` returns 1, 2 or 3.

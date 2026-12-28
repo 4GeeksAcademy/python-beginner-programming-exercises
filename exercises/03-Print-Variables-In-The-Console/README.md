@@ -10,6 +10,6 @@ print(my_variable, my_second_variable)  # --> hello world
 
 ## 📝 Instructions:
 
-1. Declare two new variables called `color` and `item`, and assign the value `"red"` and `"marker"` respectively to it.
+1. Declare two new variables called `color` and `item`, and assign the value `"red"` and `"marker"` to them, respectively.
 
 2. Then, print their values on the console (you may have to scroll up in the terminal to see it!).

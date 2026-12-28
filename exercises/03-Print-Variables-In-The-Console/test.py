@@ -1,24 +1,27 @@
-import io
-import sys
-sys.stdout = buffer = io.StringIO()
-# from app import my_function
-import pytest
-import app
 import os
+import runpy
 
-path = os.path.dirname(os.path.abspath(__file__))+'/app.py'
+import pytest
+
+APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app.py")
+
+
+def run():
+    """Execute app.py from scratch and return its variables."""
+    return runpy.run_path(APP)
+
 
 @pytest.mark.it("Create a variable named 'color' with the string value 'red'")
-def test_declare_variable():
-    result = app.color
-    assert  result == "red"
+def test_color():
+    assert run().get("color") == "red"
+
 
 @pytest.mark.it("Create a variable named 'item' with the string value 'marker'")
-def test_declare_variable():
-    result = app.item
-    assert  result == "marker"
+def test_item():
+    assert run().get("item") == "marker"
 
-@pytest.mark.it('The printed value on the console should be "red marker"')
-def test_for_file_output(capsys):
-    captured = buffer.getvalue()
-    assert  "red marker\n" in captured 
+
+@pytest.mark.it("Print both variables together: red marker")
+def test_output(capsys):
+    run()
+    assert "red marker\n" in capsys.readouterr().out

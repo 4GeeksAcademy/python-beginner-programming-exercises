@@ -1,32 +1,34 @@
-import io
-import sys
-sys.stdout = buffer = io.StringIO()
-import app
-# from app import my_function
-import pytest
 import os
 import re
-path = os.path.dirname(os.path.abspath(__file__))+'/app.py'
+import runpy
 
-@pytest.mark.it('Use the function print()')
-def test_for_print():
-    
-    with open(path, 'r') as content_file:
-        content = content_file.read()
-        regex = re.compile(r"print\s*\(['\"]?.+['\"]?\)")
-        assert bool(regex.search(content)) == True
+import pytest
 
-@pytest.mark.it('Declare a variable and assign it the value "Yellow"')
-def test_for_variable():
-    
-    with open(path, 'r') as content_file:
-        content = content_file.read()
-        regex = re.compile(r"\w*(\s*)=(\s*)(\"|\')Yellow(\"|\')")
-        assert bool(regex.search(content)) == True
+APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app.py")
 
-@pytest.mark.it('Print the variable on the console')
-def test_for_file_output(capsys):
-    captured = buffer.getvalue()
-    assert   "Yellow\n" in captured #add \n because the console jumps the line on every print
 
-    
+def source():
+    """Return the code of app.py without comments."""
+    with open(APP, encoding="utf-8") as file:
+        return re.sub(r"#.*", "", file.read())
+
+
+def run():
+    """Execute app.py from scratch and return its variables."""
+    return runpy.run_path(APP)
+
+
+@pytest.mark.it("Create a variable called 'name' with the value 'Yellow'")
+def test_variable_value():
+    assert run().get("name") == "Yellow"
+
+
+@pytest.mark.it("Print the value of the variable on the console")
+def test_print_variable(capsys):
+    run()
+    assert "Yellow\n" in capsys.readouterr().out
+
+
+@pytest.mark.it("Use the function print()")
+def test_use_print():
+    assert re.search(r"\bprint\s*\(", source())

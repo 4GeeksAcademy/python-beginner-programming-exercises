@@ -1,4 +1,4 @@
 # ✅ ↓ your code here ↓ ✅
 
-color = "Yellow"
-print(color)
+name = "Yellow"
+print(name)
